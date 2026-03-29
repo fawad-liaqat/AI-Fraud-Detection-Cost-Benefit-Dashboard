@@ -1,0 +1,2676 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Fraud Detection Cost-Benefit Model — Pakistani EMIs</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --bg: #f5f7fa;
+        --sidebar: #0b1a2e;
+        --sidebar-hover: #132d4a;
+        --sidebar-active: #1a3a5c;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #1e293b;
+        --text-light: #64748b;
+        --text-lighter: #94a3b8;
+        --accent: #0ea5e9;
+        --accent-dark: #0284c7;
+        --green: #10b981;
+        --green-bg: #ecfdf5;
+        --red: #ef4444;
+        --red-bg: #fef2f2;
+        --amber: #f59e0b;
+        --amber-bg: #fffbeb;
+        --blue-bg: #e0f2fe;
+        --input-bg: #dbeafe;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+        --shadow-md:
+          0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        min-height: 100vh;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 260px;
+        background: var(--sidebar);
+        color: #fff;
+        padding: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .sidebar-header {
+        padding: 24px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .sidebar-header h1 {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        line-height: 1.4;
+        color: #fff;
+      }
+
+      .sidebar-header p {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 6px;
+        font-weight: 400;
+      }
+
+      .nav-section {
+        padding: 16px 12px 8px;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        padding: 10px 16px;
+        margin: 2px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .nav-item:hover {
+        background: var(--sidebar-hover);
+        color: #fff;
+      }
+      .nav-item.active {
+        background: var(--sidebar-active);
+        color: #fff;
+        font-weight: 500;
+      }
+
+      .nav-item .nav-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .nav-item.active .nav-num {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        padding: 16px 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.3);
+        line-height: 1.5;
+      }
+
+      .sidebar-footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .sidebar-footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Main Content */
+      .main {
+        margin-left: 260px;
+        flex: 1;
+        padding: 32px 40px;
+        max-width: 1200px;
+      }
+
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      .tab-header {
+        margin-bottom: 28px;
+      }
+
+      .tab-header h2 {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: var(--text);
+      }
+
+      .tab-header p {
+        font-size: 14px;
+        color: var(--text-light);
+        margin-top: 6px;
+        max-width: 680px;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .card-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-title .badge {
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .badge-source {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .badge-assumption {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .badge-derived {
+        background: var(--blue-bg);
+        color: var(--accent);
+      }
+
+      /* Input Groups */
+      .input-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 8px;
+      }
+
+      .input-group.three-col {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .input-item {
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+      }
+
+      .input-item.adjustable {
+        background: var(--input-bg);
+        border-color: #93c5fd;
+      }
+
+      .input-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 6px;
+      }
+
+      .input-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.5px;
+      }
+
+      .input-value.green {
+        color: var(--green);
+      }
+      .input-value.red {
+        color: var(--red);
+      }
+      .input-value.accent {
+        color: var(--accent);
+      }
+
+      .input-source {
+        font-size: 10px;
+        color: var(--text-lighter);
+        margin-top: 4px;
+      }
+
+      .input-source a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .input-source a:hover {
+        text-decoration: underline;
+      }
+
+      /* Sliders */
+      .slider-container {
+        margin-top: 8px;
+      }
+
+      .slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+      }
+
+      .slider-label {
+        font-size: 12px;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+
+      .slider-value-display {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent-dark);
+        min-width: 60px;
+        text-align: right;
+      }
+
+      input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: #cbd5e1;
+        outline: none;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+      }
+
+      /* Tables */
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .data-table th {
+        text-align: left;
+        padding: 10px 14px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-light);
+        border-bottom: 2px solid var(--border);
+        background: var(--bg);
+      }
+
+      .data-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .data-table .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+      .data-table .unit {
+        color: var(--text-lighter);
+        font-size: 11px;
+        font-weight: 400;
+      }
+      .data-table .total-row {
+        font-weight: 700;
+        background: var(--bg);
+      }
+      .data-table .total-row td {
+        border-top: 2px solid var(--border);
+      }
+
+      /* Metric Cards Row */
+      .metrics-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .metric-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .metric-card .metric-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+      }
+
+      .metric-card .metric-value {
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+
+      .metric-card .metric-sub {
+        font-size: 12px;
+        color: var(--text-lighter);
+        margin-top: 4px;
+      }
+
+      /* Chart containers */
+      .chart-container {
+        position: relative;
+        width: 100%;
+        max-height: 400px;
+        margin: 16px 0;
+      }
+
+      /* Sensitivity Table */
+      .sensitivity-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 12px;
+      }
+
+      .sensitivity-table th,
+      .sensitivity-table td {
+        padding: 10px 14px;
+        text-align: center;
+        border: 1px solid var(--border);
+      }
+
+      .sensitivity-table th {
+        background: var(--sidebar);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .sensitivity-table td {
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+      }
+
+      .sensitivity-table .positive {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .sensitivity-table .negative {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .sensitivity-table .highlight {
+        background: #dbeafe;
+        font-weight: 700;
+      }
+
+      /* Notes */
+      .note {
+        font-size: 12px;
+        color: var(--text-lighter);
+        padding: 12px 16px;
+        background: var(--bg);
+        border-radius: 8px;
+        border-left: 3px solid var(--accent);
+        margin-top: 12px;
+        line-height: 1.6;
+      }
+
+      .note a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .note a:hover {
+        text-decoration: underline;
+      }
+
+      /* Divider */
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 24px 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .sidebar {
+          width: 220px;
+        }
+        .main {
+          margin-left: 220px;
+          padding: 24px 20px;
+        }
+        .input-group {
+          grid-template-columns: 1fr;
+        }
+        .input-group.three-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Scenario cards */
+      .scenario-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .scenario-card {
+        border-radius: 12px;
+        padding: 20px;
+        border: 2px solid var(--border);
+        text-align: center;
+      }
+
+      .scenario-card.baseline {
+        border-color: #94a3b8;
+        background: #f8fafc;
+      }
+      .scenario-card.rule {
+        border-color: #f59e0b;
+        background: #fffbeb;
+      }
+      .scenario-card.ml {
+        border-color: #10b981;
+        background: #ecfdf5;
+      }
+
+      .scenario-card h4 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .scenario-card .big-num {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        margin-bottom: 4px;
+      }
+
+      .scenario-card .sub {
+        font-size: 11px;
+        color: var(--text-light);
+      }
+
+      /* NPV Table special styling */
+      .npv-year-header {
+        background: var(--sidebar);
+        color: #fff;
+      }
+
+      /* Break even highlight */
+      .breakeven-box {
+        background: linear-gradient(135deg, #0b1a2e, #1a3a5c);
+        color: #fff;
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+        margin: 24px 0;
+      }
+
+      .breakeven-box .be-label {
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 12px;
+      }
+
+      .breakeven-box .be-value {
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: -2px;
+        color: #10b981;
+        margin-bottom: 8px;
+      }
+
+      .breakeven-box .be-sub {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .breakeven-box .be-comparison {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      /* Waterfall chart */
+      .waterfall-bar {
+        display: flex;
+        align-items: center;
+        margin: 6px 0;
+        font-size: 12px;
+      }
+
+      .waterfall-label {
+        width: 180px;
+        text-align: right;
+        padding-right: 12px;
+        color: var(--text-light);
+        font-weight: 500;
+      }
+      .waterfall-bar-area {
+        flex: 1;
+        position: relative;
+        height: 28px;
+      }
+
+      .waterfall-fill {
+        height: 100%;
+        border-radius: 4px;
+        position: absolute;
+        top: 0;
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #fff;
+        min-width: 60px;
+      }
+
+      /* Placeholder tab */
+      .placeholder-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 40px;
+        text-align: center;
+        color: var(--text-lighter);
+      }
+
+      .placeholder-content .placeholder-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: var(--bg);
+        border: 2px dashed var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <h1>AI Fraud Detection<br />Cost-Benefit Model</h1>
+        <p>Pakistani Electronic Money Institutions</p>
+      </div>
+
+      <div class="nav-section">Model Inputs</div>
+      <div class="nav-item active" onclick="switchTab(0)">
+        <div class="nav-num">1</div>
+        Inputs & Assumptions
+      </div>
+
+      <div class="nav-section">Analysis</div>
+      <div class="nav-item" onclick="switchTab(1)">
+        <div class="nav-num">2</div>
+        Fraud Loss Estimation
+      </div>
+      <div class="nav-item" onclick="switchTab(2)">
+        <div class="nav-num">3</div>
+        Implementation Cost
+      </div>
+      <div class="nav-item" onclick="switchTab(3)">
+        <div class="nav-num">4</div>
+        Scenario Comparison
+      </div>
+      <div class="nav-item" onclick="switchTab(4)">
+        <div class="nav-num">5</div>
+        Break-Even Analysis
+      </div>
+
+      <div class="nav-section">Output</div>
+      <div class="nav-item" onclick="switchTab(5)">
+        <div class="nav-num">6</div>
+        Summary Dashboard
+      </div>
+      <div class="sidebar-footer">
+        Data sources:
+        <a
+          href="https://www.sbp.org.pk/PS/PDF/Annual-Payment-Systems-Review-FY25.pdf"
+          target="_blank"
+          >SBP FY25</a
+        >
+        |
+        <a
+          href="https://legacy.acfe.com/report-to-the-nations/2024/"
+          target="_blank"
+          >ACFE 2024</a
+        ><br />
+        Built by Fawad Liaqat &middot; March 2026
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main">
+      <!-- TAB 1: Inputs & Assumptions -->
+      <div class="tab-content active" id="tab-0">
+        <div class="tab-header">
+          <h2>Inputs & Assumptions</h2>
+          <p>
+            All adjustable parameters in one place. Blue-highlighted inputs can
+            be modified using the sliders. Every assumption is tagged with its
+            source or flagged as stated.
+          </p>
+        </div>
+
+        <!-- Market Data -->
+        <div class="card">
+          <div class="card-title">
+            Market Data <span class="badge badge-source">SBP Verified</span>
+          </div>
+          <div class="input-group">
+            <div class="input-item">
+              <div class="input-label">Annual EMI Transaction Volume</div>
+              <div class="input-value">PKR 471B</div>
+              <div class="input-source">
+                <a
+                  href="https://www.sbp.org.pk/PS/PDF/Annual-Payment-Systems-Review-FY25.pdf"
+                  target="_blank"
+                  >SBP Payment Systems Review FY25</a
+                >
+              </div>
+            </div>
+            <div class="input-item">
+              <div class="input-label">Monthly Transaction Volume</div>
+              <div class="input-value">PKR 39.25B</div>
+              <div class="input-source">Derived: 471B / 12</div>
+            </div>
+            <div class="input-item">
+              <div class="input-label">E-Wallet Users</div>
+              <div class="input-value">5.8M</div>
+              <div class="input-source">
+                <a
+                  href="https://www.sbp.org.pk/PS/PDF/Annual-Payment-Systems-Review-FY25.pdf"
+                  target="_blank"
+                  >SBP FY25</a
+                >
+                — grew from 3.7M
+              </div>
+            </div>
+            <div class="input-item">
+              <div class="input-label">EMI Share of Digital Payments</div>
+              <div class="input-value">29%</div>
+              <div class="input-source">
+                <a
+                  href="https://www.sbp.org.pk/press/2025/Pr-03-Nov-2025.pdf"
+                  target="_blank"
+                  >SBP Press Release Nov 2025</a
+                >
+                — up from 21%
+              </div>
+            </div>
+            <div class="input-item">
+              <div class="input-label">Total Transactions Processed</div>
+              <div class="input-value">165M</div>
+              <div class="input-source">
+                <a
+                  href="https://www.sbp.org.pk/PS/PDF/Annual-Payment-Systems-Review-FY25.pdf"
+                  target="_blank"
+                  >SBP FY25</a
+                >
+              </div>
+            </div>
+            <div class="input-item">
+              <div class="input-label">USD / PKR Exchange Rate</div>
+              <div class="input-value" id="disp-fx">280</div>
+              <div class="input-source">
+                <a
+                  href="https://pakobserver.net/usd-pkr-rate-other-currency-rates-in-pakistan-today-27-march-2026/"
+                  target="_blank"
+                  >Pakistan Observer, Mar 2026</a
+                >
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-fx"
+                  min="260"
+                  max="300"
+                  step="1"
+                  value="280"
+                  oninput="onInputChange()"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fraud Rate Assumptions -->
+        <div class="card">
+          <div class="card-title">
+            Fraud Rate Assumptions
+            <span class="badge badge-assumption">Adjustable</span>
+          </div>
+          <div class="note" style="margin-top: 0; margin-bottom: 16px">
+            Pakistan-specific EMI fraud data does not exist publicly. Neither
+            SBP nor any EMI publishes fraud statistics. The 5% benchmark comes
+            from
+            <a
+              href="https://legacy.acfe.com/report-to-the-nations/2024/"
+              target="_blank"
+              >ACFE 2024</a
+            >
+            (global). The realistic range for Pakistani EMIs is 1%–3% given
+            simpler transaction types (P2P, bill pay). The model runs
+            sensitivity across 1%, 2%, 3%, 5%.
+          </div>
+          <div class="input-group">
+            <div class="input-item adjustable">
+              <div class="input-label">Assumed Fraud Rate</div>
+              <div class="input-value accent" id="disp-fraud-rate">2.0%</div>
+              <div class="input-source">
+                Sensitivity range: 1% – 5% |
+                <a
+                  href="https://legacy.acfe.com/report-to-the-nations/2024/"
+                  target="_blank"
+                  >ACFE 2024</a
+                >
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-fraud-rate"
+                  min="0.5"
+                  max="5"
+                  step="0.1"
+                  value="2"
+                  oninput="onInputChange()"
+                />
+              </div>
+            </div>
+            <div class="input-item">
+              <div class="input-label">ACFE Global Benchmark</div>
+              <div class="input-value">5%</div>
+              <div class="input-source">
+                <a
+                  href="https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2024/2024-report-to-the-nations.pdf"
+                  target="_blank"
+                  >ACFE Report to the Nations 2024</a
+                >
+                — 1,921 cases, 138 countries
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detection Rates -->
+        <div class="card">
+          <div class="card-title">
+            Detection & False Positive Rates
+            <span class="badge badge-assumption">Adjustable</span>
+          </div>
+          <div class="input-group three-col">
+            <div
+              class="input-item"
+              style="background: #f8fafc; border-color: #94a3b8"
+            >
+              <div class="input-label">Baseline (Manual)</div>
+              <div class="input-value">30%</div>
+              <div class="input-source">
+                Detection rate | Industry benchmark
+              </div>
+              <div
+                style="
+                  margin-top: 8px;
+                  font-size: 11px;
+                  color: var(--text-lighter);
+                "
+              >
+                FP Cost: Embedded in ops (negligible flag volume)
+              </div>
+            </div>
+            <div class="input-item adjustable" style="border-color: #f59e0b">
+              <div class="input-label">Rule Engine Detection</div>
+              <div
+                class="input-value"
+                id="disp-rule-detect"
+                style="color: #f59e0b"
+              >
+                60%
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-rule-detect"
+                  min="55"
+                  max="65"
+                  step="1"
+                  value="60"
+                  oninput="onInputChange()"
+                />
+              </div>
+              <div class="input-label" style="margin-top: 10px">
+                Rule Engine FP Rate
+              </div>
+              <div
+                class="input-value"
+                id="disp-rule-fp"
+                style="color: #f59e0b; font-size: 16px"
+              >
+                6.5%
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-rule-fp"
+                  min="5"
+                  max="8"
+                  step="0.5"
+                  value="6.5"
+                  oninput="onInputChange()"
+                />
+              </div>
+            </div>
+            <div class="input-item adjustable" style="border-color: #10b981">
+              <div class="input-label">ML Detection Rate</div>
+              <div class="input-value green" id="disp-ml-detect">85%</div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-ml-detect"
+                  min="80"
+                  max="92"
+                  step="1"
+                  value="85"
+                  oninput="onInputChange()"
+                />
+              </div>
+              <div class="input-label" style="margin-top: 10px">
+                ML False Positive Rate
+              </div>
+              <div
+                class="input-value green"
+                id="disp-ml-fp"
+                style="font-size: 16px"
+              >
+                2.0%
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-ml-fp"
+                  min="1"
+                  max="3"
+                  step="0.1"
+                  value="2"
+                  oninput="onInputChange()"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="note">
+            <strong>Two different FP metrics:</strong> The sliders above control
+            the <em>effective FP rate on total transaction volume</em> — what
+            percentage of all transactions are wrongly flagged. This is the
+            metric used to calculate support costs. Separately, industry data
+            shows that among the alerts rule-based systems generate, up to 95%
+            turn out to be false positives (<a
+              href="https://www.flagright.com/post/understanding-false-positives-in-transaction-monitoring"
+              target="_blank"
+              >Flagright</a
+            >). These measure different things — one is reach across all
+            transactions, the other is precision of flags. ML improves both:
+            fewer wrong flags overall (1–3% of volume) and higher precision
+            among those flagged (<a
+              href="https://fintech.global/2026/01/02/how-fraud-detection-rules-are-evolving-in-2026/"
+              target="_blank"
+              >Fintech.global 2026</a
+            >).
+          </div>
+        </div>
+
+        <!-- Cost Parameters -->
+        <div class="card">
+          <div class="card-title">
+            Cost Parameters
+            <span class="badge badge-assumption">Adjustable</span>
+          </div>
+          <div class="input-group">
+            <div class="input-item adjustable">
+              <div class="input-label">False Positive Resolution Cost</div>
+              <div class="input-value accent" id="disp-fp-cost">$2.00</div>
+              <div class="input-source">
+                Range: $1 – $3 per ticket | Adjusted from global $5–10 for PK
+                labor |
+                <a
+                  href="https://www.incognia.com/blog/the-true-cost-of-false-positives-in-the-battle-to-prevent-fraud"
+                  target="_blank"
+                  >Incognia</a
+                >
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-fp-cost"
+                  min="1"
+                  max="3"
+                  step="0.1"
+                  value="2"
+                  oninput="onInputChange()"
+                />
+              </div>
+            </div>
+            <div class="input-item adjustable">
+              <div class="input-label">Discount Rate (for NPV)</div>
+              <div class="input-value accent" id="disp-discount">10%</div>
+              <div class="input-source">
+                Standard for emerging market fintech projects
+              </div>
+              <div class="slider-container">
+                <input
+                  type="range"
+                  id="slider-discount"
+                  min="5"
+                  max="20"
+                  step="1"
+                  value="10"
+                  oninput="onInputChange()"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Fraud Loss Estimation -->
+      <div class="tab-content" id="tab-1">
+        <div class="tab-header">
+          <h2>Fraud Loss Estimation</h2>
+          <p>
+            Annual fraud exposure calculated from EMI volume data and assumed
+            fraud rate. All values update in real-time as you adjust inputs in
+            Tab 1.
+          </p>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-label">Annual EMI Volume</div>
+            <div class="metric-value" id="m-annual-vol">PKR 471.0B</div>
+            <div class="metric-sub">FY2024-25</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Assumed Fraud Rate</div>
+            <div
+              class="metric-value"
+              style="color: var(--red)"
+              id="m-fraud-rate"
+            >
+              2.0%
+            </div>
+            <div class="metric-sub">Adjustable in Tab 1</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Annual Fraud Exposure</div>
+            <div
+              class="metric-value"
+              style="color: var(--red)"
+              id="m-fraud-exposure-pkr"
+            >
+              PKR 9.42B
+            </div>
+            <div class="metric-sub" id="m-fraud-exposure-usd">~$33.6M</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Monthly Fraud Exposure</div>
+            <div
+              class="metric-value"
+              style="color: var(--red)"
+              id="m-monthly-fraud"
+            >
+              PKR 0.79B
+            </div>
+            <div class="metric-sub" id="m-monthly-fraud-usd">~$2.8M</div>
+          </div>
+        </div>
+
+        <!-- Scenario Fraud Prevention -->
+        <div class="card">
+          <div class="card-title">Fraud Prevented by Scenario</div>
+          <div class="scenario-grid">
+            <div class="scenario-card baseline">
+              <h4>Baseline (Manual)</h4>
+              <div
+                class="big-num"
+                id="s-baseline-prevent"
+                style="color: #64748b"
+              >
+                PKR 2.83B
+              </div>
+              <div class="sub">30% detection rate</div>
+              <div
+                class="sub"
+                id="s-baseline-prevent-usd"
+                style="margin-top: 4px; font-weight: 600"
+              >
+                ~$10.1M
+              </div>
+            </div>
+            <div class="scenario-card rule">
+              <h4>Rule Engine</h4>
+              <div class="big-num" id="s-rule-prevent" style="color: #f59e0b">
+                PKR 5.65B
+              </div>
+              <div class="sub" id="s-rule-detect-label">60% detection rate</div>
+              <div
+                class="sub"
+                id="s-rule-prevent-usd"
+                style="margin-top: 4px; font-weight: 600"
+              >
+                ~$20.2M
+              </div>
+            </div>
+            <div class="scenario-card ml">
+              <h4>ML-Based Detection</h4>
+              <div class="big-num" id="s-ml-prevent" style="color: #10b981">
+                PKR 8.01B
+              </div>
+              <div class="sub" id="s-ml-detect-label">85% detection rate</div>
+              <div
+                class="sub"
+                id="s-ml-prevent-usd"
+                style="margin-top: 4px; font-weight: 600"
+              >
+                ~$28.6M
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sensitivity Table -->
+        <div class="card">
+          <div class="card-title">
+            Sensitivity: Fraud Exposure at Different Rates
+            <span class="badge badge-derived">Derived</span>
+          </div>
+          <table class="sensitivity-table">
+            <thead>
+              <tr>
+                <th>Fraud Rate</th>
+                <th>Annual Exposure (PKR)</th>
+                <th>Annual Exposure (USD)</th>
+                <th>ML Prevented (85%)</th>
+                <th>Incremental vs Baseline</th>
+              </tr>
+            </thead>
+            <tbody id="sensitivity-body"></tbody>
+          </table>
+          <div class="note">
+            The ACFE 5% benchmark is the global upper bound. Pakistani EMIs
+            likely fall in the 1%–3% range given simpler transaction types.
+            Source:
+            <a
+              href="https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2024/2024-report-to-the-nations.pdf"
+              target="_blank"
+              >ACFE Report to the Nations 2024</a
+            >
+          </div>
+        </div>
+
+        <!-- Chart: Fraud losses by scenario -->
+        <div class="card">
+          <div class="card-title">
+            Fraud Losses Remaining (After Detection) by Scenario
+          </div>
+          <div class="chart-container" style="max-height: 350px">
+            <canvas id="chart-fraud-losses"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Implementation Cost -->
+      <div class="tab-content" id="tab-2">
+        <div class="tab-header">
+          <h2>Implementation Cost</h2>
+          <p>
+            Itemized cost breakdown for AI fraud detection: cloud compute, data
+            engineering, model monitoring, and operational overhead. Built from
+            first principles using public pricing.
+          </p>
+        </div>
+
+        <!-- Cost Scenario Toggle -->
+        <div class="card">
+          <div class="card-title">
+            ML Implementation Cost — Annual Breakdown
+            <span class="badge badge-source">Public Pricing</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 35%">Cost Item</th>
+                <th class="num">Low Estimate</th>
+                <th class="num">Mid Estimate</th>
+                <th class="num">High Estimate</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>GPU Training Compute</strong><br />
+                  <span class="unit"
+                    >AWS ml.g4dn.xlarge @ $0.526/hr<br />100 hrs/iteration × 12
+                    iterations/yr</span
+                  >
+                </td>
+                <td class="num">
+                  $526 <span class="unit"><br />8 iterations</span>
+                </td>
+                <td class="num">
+                  $631 <span class="unit"><br />10 iterations</span>
+                </td>
+                <td class="num">
+                  $1,262 <span class="unit"><br />20 iterations</span>
+                </td>
+                <td>
+                  <a
+                    href="https://instances.vantage.sh/aws/ec2/g4dn.xlarge"
+                    target="_blank"
+                    style="color: var(--accent); font-size: 12px"
+                    >Vantage / AWS</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Inference Compute</strong><br />
+                  <span class="unit"
+                    >Real-time scoring on transactions<br />Scales with
+                    volume</span
+                  >
+                </td>
+                <td class="num">
+                  $3,600 <span class="unit"><br />$300/mo</span>
+                </td>
+                <td class="num">
+                  $6,000 <span class="unit"><br />$500/mo</span>
+                </td>
+                <td class="num">
+                  $12,000 <span class="unit"><br />$1,000/mo</span>
+                </td>
+                <td>
+                  <span style="font-size: 12px; color: var(--text-lighter)"
+                    >AWS on-demand scaling</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Data Engineering (2 FTEs)</strong><br />
+                  <span class="unit">Feature pipelines, data quality, ETL</span>
+                </td>
+                <td class="num">
+                  $20,536 <span class="unit"><br />~PKR 10.3K/FTE</span>
+                </td>
+                <td class="num">
+                  $24,000 <span class="unit"><br />~$12K/FTE</span>
+                </td>
+                <td class="num">
+                  $30,000 <span class="unit"><br />~$15K/FTE</span>
+                </td>
+                <td>
+                  <a
+                    href="https://www.erieri.com/salary/job/data-engineer/pakistan"
+                    target="_blank"
+                    style="color: var(--accent); font-size: 12px"
+                    >ERI Pakistan</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>MLOps / Model Monitoring</strong><br />
+                  <span class="unit"
+                    >Drift detection, retraining triggers, dashboards</span
+                  >
+                </td>
+                <td class="num">
+                  $0 <span class="unit"><br />OSS (MLflow)</span>
+                </td>
+                <td class="num">
+                  $6,000 <span class="unit"><br />$500/mo</span>
+                </td>
+                <td class="num">
+                  $18,000 <span class="unit"><br />$1,500/mo</span>
+                </td>
+                <td>
+                  <a
+                    href="https://www.zenml.io/blog/wandb-pricing"
+                    target="_blank"
+                    style="color: var(--accent); font-size: 12px"
+                    >ZenML / W&B</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Operational Overhead</strong><br />
+                  <span class="unit"
+                    >Security audits, compliance, integration</span
+                  >
+                </td>
+                <td class="num">$2,000</td>
+                <td class="num">$4,000</td>
+                <td class="num">$8,000</td>
+                <td>
+                  <span style="font-size: 12px; color: var(--text-lighter)"
+                    >Stated assumption</span
+                  >
+                </td>
+              </tr>
+              <tr class="total-row">
+                <td><strong>Total Annual ML Cost</strong></td>
+                <td class="num" id="cost-low">$26,662</td>
+                <td class="num" id="cost-mid">$40,631</td>
+                <td class="num" id="cost-high">$69,262</td>
+                <td></td>
+              </tr>
+              <tr class="total-row">
+                <td>
+                  <strong
+                    >In PKR (at <span id="cost-fx-rate">280</span>)</strong
+                  >
+                </td>
+                <td class="num" id="cost-low-pkr">PKR 7.47M</td>
+                <td class="num" id="cost-mid-pkr">PKR 11.38M</td>
+                <td class="num" id="cost-high-pkr">PKR 19.39M</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Rule Engine Cost -->
+        <div class="card">
+          <div class="card-title">
+            Rule Engine Cost — Annual Breakdown
+            <span class="badge badge-assumption">Estimated</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 40%">Cost Item</th>
+                <th class="num">Annual Cost (USD)</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Internal Dev (1 FTE, partial)</strong></td>
+                <td class="num">$8,000</td>
+                <td>
+                  <span class="unit"
+                    >Existing infrastructure, no new compute</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Rule Maintenance & Tuning</strong></td>
+                <td class="num">$2,000</td>
+                <td><span class="unit">Quarterly rule updates</span></td>
+              </tr>
+              <tr class="total-row">
+                <td><strong>Total Annual Rule Engine Cost</strong></td>
+                <td class="num">$10,000</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Cost vs Benefit Preview -->
+        <div class="card">
+          <div class="card-title">
+            Cost in Context <span class="badge badge-derived">Derived</span>
+          </div>
+          <div class="metrics-row">
+            <div class="metric-card">
+              <div class="metric-label">
+                ML Cost (Mid) as % of Fraud Prevented
+              </div>
+              <div class="metric-value green" id="m-cost-pct">0.14%</div>
+              <div class="metric-sub">Cost efficiency ratio</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">ML Cost (Mid) in PKR</div>
+              <div class="metric-value" id="m-cost-pkr">PKR 11.4M</div>
+              <div class="metric-sub" id="m-cost-usd">$40,631/year</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">
+                Incremental Fraud Prevented (ML vs Baseline)
+              </div>
+              <div class="metric-value green" id="m-incremental">PKR 5.18B</div>
+              <div class="metric-sub" id="m-incremental-usd">~$18.5M</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label">Return Multiple</div>
+              <div class="metric-value green" id="m-return-multiple">455x</div>
+              <div class="metric-sub">Incremental fraud saved / ML cost</div>
+            </div>
+          </div>
+          <div class="note">
+            Even at the high-cost estimate ($69,262/yr), ML implementation cost
+            is a fraction of the fraud it prevents. The economics are
+            overwhelmingly favorable at current EMI transaction volumes.
+            Detailed NPV and break-even in Tabs 4–5.
+          </div>
+        </div>
+
+        <!-- Chart: Cost Breakdown -->
+        <div class="card">
+          <div class="card-title">
+            ML Implementation Cost Breakdown (Mid Estimate)
+          </div>
+          <div class="chart-container" style="max-height: 320px">
+            <canvas id="chart-cost-breakdown"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Scenario Comparison -->
+      <div class="tab-content" id="tab-3">
+        <div class="tab-header">
+          <h2>Scenario Comparison</h2>
+          <p>
+            Side-by-side NPV and annual cost-benefit analysis for each scenario
+            over a 3-year horizon. All figures update in real-time based on your
+            assumptions in Tab 1.
+          </p>
+        </div>
+
+        <!-- Annual Summary Cards -->
+        <div class="card">
+          <div class="card-title">Year 1 Net Benefit by Scenario</div>
+          <div class="scenario-grid" id="scenario-y1-grid"></div>
+        </div>
+
+        <!-- 3 Year NPV Table -->
+        <div class="card">
+          <div class="card-title">
+            3-Year Cost-Benefit Analysis
+            <span class="badge badge-derived">NPV Calculated</span>
+          </div>
+          <table class="data-table" id="npv-table">
+            <thead>
+              <tr>
+                <th style="width: 28%">Metric</th>
+                <th class="num">Baseline (Manual)</th>
+                <th class="num">Rule Engine</th>
+                <th class="num">ML-Based</th>
+              </tr>
+            </thead>
+            <tbody id="npv-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Cumulative Net Benefit Chart -->
+        <div class="card">
+          <div class="card-title">
+            Cumulative Net Benefit Over 36 Months (vs Baseline)
+          </div>
+          <div class="chart-container" style="max-height: 380px">
+            <canvas id="chart-cumulative"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Break-Even Analysis -->
+      <div class="tab-content" id="tab-4">
+        <div class="tab-header">
+          <h2>Break-Even Analysis</h2>
+          <p>
+            The monthly transaction volume at which ML-based fraud detection
+            becomes cost-positive relative to the baseline. This is the headline
+            metric.
+          </p>
+        </div>
+
+        <div class="breakeven-box" id="breakeven-box">
+          <div class="be-label">Break-Even Monthly Transaction Volume</div>
+          <div class="be-value" id="be-volume">PKR 0.86B</div>
+          <div class="be-sub" id="be-sub">
+            ML pays for itself above this monthly volume
+          </div>
+          <div class="be-comparison" id="be-comparison">
+            Current monthly volume: PKR 39.25B — that is
+            <strong id="be-multiple">46x</strong> above break-even
+          </div>
+        </div>
+
+        <!-- Break Even by Fraud Rate -->
+        <div class="card">
+          <div class="card-title">
+            Break-Even Volume at Different Fraud Rates
+            <span class="badge badge-derived">Sensitivity</span>
+          </div>
+          <table class="sensitivity-table" id="be-sensitivity-table">
+            <thead>
+              <tr>
+                <th>Fraud Rate</th>
+                <th>Break-Even Monthly Vol (PKR)</th>
+                <th>Break-Even Monthly Vol (USD)</th>
+                <th>Current Vol Multiple</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="be-sensitivity-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Waterfall -->
+        <div class="card">
+          <div class="card-title">
+            Net Benefit Waterfall — ML vs Baseline (Annual)
+            <span class="badge badge-derived">Derived</span>
+          </div>
+          <div id="waterfall-container" style="padding: 16px 0"></div>
+        </div>
+
+        <!-- Break Even Chart -->
+        <div class="card">
+          <div class="card-title">
+            Break-Even Visualization: Net Benefit vs Monthly Volume
+          </div>
+          <div class="chart-container" style="max-height: 380px">
+            <canvas id="chart-breakeven"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Summary Dashboard -->
+      <div class="tab-content" id="tab-5">
+        <div class="tab-header">
+          <h2>Summary Dashboard</h2>
+          <p>
+            Key metrics and visualizations at a glance. All values are live —
+            adjust assumptions in Tab 1 and watch everything update.
+          </p>
+        </div>
+
+        <!-- Top-Level KPIs -->
+        <div class="metrics-row" id="dash-kpis">
+          <div class="metric-card" style="border-left: 4px solid var(--red)">
+            <div class="metric-label">Annual Fraud Exposure</div>
+            <div
+              class="metric-value"
+              style="color: var(--red)"
+              id="d-fraud-exp"
+            >
+              PKR 9.42B
+            </div>
+            <div class="metric-sub" id="d-fraud-exp-usd">
+              ~$33.6M at 2% fraud rate
+            </div>
+          </div>
+          <div class="metric-card" style="border-left: 4px solid var(--green)">
+            <div class="metric-label">Annual ML Savings vs Baseline</div>
+            <div
+              class="metric-value"
+              style="color: var(--green)"
+              id="d-ml-savings"
+            >
+              PKR 5.14B
+            </div>
+            <div class="metric-sub" id="d-ml-savings-usd">
+              ~$18.4M net of costs
+            </div>
+          </div>
+          <div class="metric-card" style="border-left: 4px solid var(--accent)">
+            <div class="metric-label">Break-Even Volume</div>
+            <div
+              class="metric-value"
+              style="color: var(--accent)"
+              id="d-be-vol"
+            >
+              PKR 0.86B
+            </div>
+            <div class="metric-sub" id="d-be-multiple">
+              46x below current volume
+            </div>
+          </div>
+          <div class="metric-card" style="border-left: 4px solid var(--amber)">
+            <div class="metric-label">3-Year NPV of ML (vs Baseline)</div>
+            <div class="metric-value" style="color: var(--green)" id="d-npv">
+              PKR 12.8B
+            </div>
+            <div class="metric-sub" id="d-roi">ROI: 455x</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Charts Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+          <div class="card">
+            <div class="card-title">Annual Fraud Losses by Scenario</div>
+            <div class="chart-container" style="max-height: 300px">
+              <canvas id="chart-dash-bar"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Cumulative Net Benefit (36 Months)</div>
+            <div class="chart-container" style="max-height: 300px">
+              <canvas id="chart-dash-line"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sensitivity Heatmap -->
+        <div class="card">
+          <div class="card-title">
+            ROI Sensitivity: Fraud Rate vs ML Detection Rate
+          </div>
+          <table class="sensitivity-table" id="dash-heatmap">
+            <thead>
+              <tr>
+                <th>Fraud Rate ↓ \ ML Detection →</th>
+                <th>80%</th>
+                <th>83%</th>
+                <th>85%</th>
+                <th>88%</th>
+                <th>90%</th>
+                <th>92%</th>
+              </tr>
+            </thead>
+            <tbody id="dash-heatmap-body"></tbody>
+          </table>
+          <div class="note">
+            Values show annual net benefit of ML vs Baseline in PKR billions.
+            Green = positive. All scenarios show positive ROI because even at 1%
+            fraud rate, the prevented fraud far exceeds ML cost at current EMI
+            volumes.
+          </div>
+        </div>
+
+        <!-- Source Summary -->
+        <div class="card">
+          <div class="card-title">Data Sources</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data Point</th>
+                <th>Source</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>EMI Transaction Volume, Users, Share</td>
+                <td>SBP Annual Payment Systems Review FY25</td>
+                <td>
+                  <a
+                    href="https://www.sbp.org.pk/PS/PDF/Annual-Payment-Systems-Review-FY25.pdf"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >PDF</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>YoY Growth, Market Context</td>
+                <td>SBP Press Release, November 2025</td>
+                <td>
+                  <a
+                    href="https://www.sbp.org.pk/press/2025/Pr-03-Nov-2025.pdf"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >PDF</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Global Fraud Rate (5% of Revenue)</td>
+                <td>ACFE Report to the Nations 2024</td>
+                <td>
+                  <a
+                    href="https://legacy.acfe.com/report-to-the-nations/2024/"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Study Page</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>ACFE Full Report (1,921 cases)</td>
+                <td>ACFE PDF Report</td>
+                <td>
+                  <a
+                    href="https://www.acfe.com/-/media/files/acfe/pdfs/rttn/2024/2024-report-to-the-nations.pdf"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >PDF</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>AWS g4dn.xlarge Pricing ($0.526/hr)</td>
+                <td>Vantage AWS Pricing</td>
+                <td>
+                  <a
+                    href="https://instances.vantage.sh/aws/ec2/g4dn.xlarge"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>AWS EC2 On-Demand Pricing</td>
+                <td>AWS Official</td>
+                <td>
+                  <a
+                    href="https://aws.amazon.com/ec2/pricing/on-demand/"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Data Engineer Salary (Pakistan)</td>
+                <td>ERI SalaryExpert</td>
+                <td>
+                  <a
+                    href="https://www.erieri.com/salary/job/data-engineer/pakistan"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Salary Cross-Reference</td>
+                <td>PayScale Pakistan</td>
+                <td>
+                  <a
+                    href="https://www.payscale.com/research/PK/Job=Data_Engineer/Salary"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>USD/PKR Exchange Rate (Mar 2026)</td>
+                <td>Pakistan Observer</td>
+                <td>
+                  <a
+                    href="https://pakobserver.net/usd-pkr-rate-other-currency-rates-in-pakistan-today-27-march-2026/"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Exchange Rate History</td>
+                <td>ExchangeRates.org.uk</td>
+                <td>
+                  <a
+                    href="https://www.exchangerates.org.uk/USD-PKR-spot-exchange-rates-history-2026.html"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>False Positive Cost Benchmark</td>
+                <td>Incognia Research</td>
+                <td>
+                  <a
+                    href="https://www.incognia.com/blog/the-true-cost-of-false-positives-in-the-battle-to-prevent-fraud"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>FP Rates in Transaction Monitoring</td>
+                <td>Flagright</td>
+                <td>
+                  <a
+                    href="https://www.flagright.com/post/understanding-false-positives-in-transaction-monitoring"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>MLOps Platform Pricing</td>
+                <td>ZenML (W&B Pricing Guide)</td>
+                <td>
+                  <a
+                    href="https://www.zenml.io/blog/wandb-pricing"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Fraud Detection Rules 2026</td>
+                <td>Fintech.global</td>
+                <td>
+                  <a
+                    href="https://fintech.global/2026/01/02/how-fraud-detection-rules-are-evolving-in-2026/"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>McKinsey Fraud Management</td>
+                <td>McKinsey & Company</td>
+                <td>
+                  <a
+                    href="https://www.mckinsey.com/industries/financial-services/our-insights/fraud-management-recovering-value-through-next-generation-solutions"
+                    target="_blank"
+                    style="color: var(--accent)"
+                    >Link</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // =============================================
+      // CORE DATA & STATE
+      // =============================================
+      const ANNUAL_VOL = 471; // PKR billions
+      const MONTHLY_VOL = ANNUAL_VOL / 12;
+      const TOTAL_TXN = 165_000_000; // annual transactions
+      const BASELINE_DETECT = 0.3;
+      const RULE_ENGINE_COST_USD = 10000;
+      const ML_COST_LOW = 26662;
+      const ML_COST_MID = 40631;
+      const ML_COST_HIGH = 69262;
+
+      // Chart instances
+      let chartFraudLosses, chartCostBreakdown, chartCumulative, chartBreakeven;
+      let chartDashBar, chartDashLine;
+
+      function getInputs() {
+        return {
+          fx: parseFloat(document.getElementById("slider-fx").value),
+          fraudRate:
+            parseFloat(document.getElementById("slider-fraud-rate").value) /
+            100,
+          ruleDetect:
+            parseFloat(document.getElementById("slider-rule-detect").value) /
+            100,
+          ruleFP:
+            parseFloat(document.getElementById("slider-rule-fp").value) / 100,
+          mlDetect:
+            parseFloat(document.getElementById("slider-ml-detect").value) / 100,
+          mlFP: parseFloat(document.getElementById("slider-ml-fp").value) / 100,
+          fpCost: parseFloat(document.getElementById("slider-fp-cost").value),
+          discount:
+            parseFloat(document.getElementById("slider-discount").value) / 100,
+        };
+      }
+
+      function calc(inputs) {
+        const i = inputs;
+        const annualFraudPKR = ANNUAL_VOL * i.fraudRate; // PKR billions
+        const monthlyFraudPKR = annualFraudPKR / 12;
+
+        const baselinePrevented = annualFraudPKR * BASELINE_DETECT;
+        const rulePrevented = annualFraudPKR * i.ruleDetect;
+        const mlPrevented = annualFraudPKR * i.mlDetect;
+
+        const baselineLossRemaining = annualFraudPKR - baselinePrevented;
+        const ruleLossRemaining = annualFraudPKR - rulePrevented;
+        const mlLossRemaining = annualFraudPKR - mlPrevented;
+
+        // False positive costs (PKR billions)
+        const annualTxn = TOTAL_TXN;
+        const ruleFPCount = annualTxn * i.ruleFP;
+        const mlFPCount = annualTxn * i.mlFP;
+        const ruleFPCostUSD = ruleFPCount * i.fpCost;
+        const mlFPCostUSD = mlFPCount * i.fpCost;
+        const ruleFPCostPKR = (ruleFPCostUSD * i.fx) / 1e9;
+        const mlFPCostPKR = (mlFPCostUSD * i.fx) / 1e9;
+
+        // Implementation costs in PKR billions
+        const mlCostPKR = (ML_COST_MID * i.fx) / 1e9;
+        const ruleCostPKR = (RULE_ENGINE_COST_USD * i.fx) / 1e9;
+
+        // Net benefit vs baseline (annual, PKR billions)
+        const ruleNetBenefit =
+          rulePrevented - baselinePrevented - ruleCostPKR - ruleFPCostPKR;
+        const mlNetBenefit =
+          mlPrevented - baselinePrevented - mlCostPKR - mlFPCostPKR;
+
+        // Break-even: monthly volume where ML net benefit = 0
+        // ML net benefit = (V*12*fraudRate*(mlDetect - baselineDetect)) - mlCostPKR_annual - (totalTxn_scaled * mlFP * fpCost * fx / 1e9)
+        // Scaling: if monthly vol = V, annual vol = V*12, annual txn scales proportionally
+        // txn_scale = (V*12) / ANNUAL_VOL
+        // annual txn at scale = TOTAL_TXN * txn_scale
+        // Net benefit = V*12*fraudRate*(mlDetect-0.30) - mlCostPKR - (TOTAL_TXN * (V*12/ANNUAL_VOL) * mlFP * fpCost * fx / 1e9)
+        // 0 = V*12*fraudRate*detectDelta - mlCostPKR - (TOTAL_TXN * V*12 / ANNUAL_VOL * mlFP * fpCost * fx / 1e9)
+        // mlCostPKR = V*12 * [fraudRate*detectDelta - (TOTAL_TXN / ANNUAL_VOL * mlFP * fpCost * fx / 1e9)]
+        const detectDelta = i.mlDetect - BASELINE_DETECT;
+        const fpPerPKRBillion = TOTAL_TXN / ANNUAL_VOL; // txn per PKR billion
+        const fpCostPerBillion =
+          (fpPerPKRBillion * i.mlFP * i.fpCost * i.fx) / 1e9; // PKR billions FP cost per PKR billion transacted
+        const netGainPerBillion = i.fraudRate * detectDelta - fpCostPerBillion;
+        const breakEvenAnnual =
+          netGainPerBillion > 0 ? mlCostPKR / netGainPerBillion : Infinity;
+        const breakEvenMonthly = breakEvenAnnual / 12;
+
+        // 3-year NPV
+        function npv3yr(annualBenefit) {
+          let total = 0;
+          for (let y = 1; y <= 3; y++) {
+            total += annualBenefit / Math.pow(1 + i.discount, y);
+          }
+          return total;
+        }
+
+        const mlNPV = npv3yr(mlNetBenefit);
+        const ruleNPV = npv3yr(ruleNetBenefit);
+
+        return {
+          annualFraudPKR,
+          monthlyFraudPKR,
+          baselinePrevented,
+          rulePrevented,
+          mlPrevented,
+          baselineLossRemaining,
+          ruleLossRemaining,
+          mlLossRemaining,
+          ruleFPCostPKR,
+          mlFPCostPKR,
+          ruleFPCostUSD,
+          mlFPCostUSD,
+          mlCostPKR,
+          ruleCostPKR,
+          ruleNetBenefit,
+          mlNetBenefit,
+          breakEvenMonthly,
+          breakEvenAnnual,
+          mlNPV,
+          ruleNPV,
+          detectDelta,
+          netGainPerBillion,
+        };
+      }
+
+      // =============================================
+      // FORMAT HELPERS
+      // =============================================
+      function fmtB(v, dec = 2) {
+        return v.toFixed(dec) + "B";
+      }
+      function fmtPKR(v, dec = 2) {
+        return "PKR " + v.toFixed(dec) + "B";
+      }
+      function fmtUSD(pkrB, fx) {
+        return "$" + ((pkrB * 1e9) / fx / 1e6).toFixed(1) + "M";
+      }
+      function fmtPct(v) {
+        return (v * 100).toFixed(1) + "%";
+      }
+      function fmtM(v) {
+        return (v / 1e6).toFixed(1) + "M";
+      }
+      function fmtComma(v) {
+        return v.toLocaleString("en-US", { maximumFractionDigits: 0 });
+      }
+
+      // =============================================
+      // UPDATE UI
+      // =============================================
+      function onInputChange() {
+        const i = getInputs();
+        const c = calc(i);
+
+        // Update slider displays
+        document.getElementById("disp-fx").textContent = i.fx;
+        document.getElementById("disp-fraud-rate").textContent =
+          (i.fraudRate * 100).toFixed(1) + "%";
+        document.getElementById("disp-rule-detect").textContent =
+          (i.ruleDetect * 100).toFixed(0) + "%";
+        document.getElementById("disp-rule-fp").textContent =
+          (i.ruleFP * 100).toFixed(1) + "%";
+        document.getElementById("disp-ml-detect").textContent =
+          (i.mlDetect * 100).toFixed(0) + "%";
+        document.getElementById("disp-ml-fp").textContent =
+          (i.mlFP * 100).toFixed(1) + "%";
+        document.getElementById("disp-fp-cost").textContent =
+          "$" + i.fpCost.toFixed(2);
+        document.getElementById("disp-discount").textContent =
+          (i.discount * 100).toFixed(0) + "%";
+
+        // Tab 2: Fraud Loss
+        document.getElementById("m-annual-vol").textContent = fmtPKR(
+          ANNUAL_VOL,
+          1,
+        );
+        document.getElementById("m-fraud-rate").textContent =
+          (i.fraudRate * 100).toFixed(1) + "%";
+        document.getElementById("m-fraud-exposure-pkr").textContent = fmtPKR(
+          c.annualFraudPKR,
+        );
+        document.getElementById("m-fraud-exposure-usd").textContent =
+          "~" + fmtUSD(c.annualFraudPKR, i.fx);
+        document.getElementById("m-monthly-fraud").textContent = fmtPKR(
+          c.monthlyFraudPKR,
+        );
+        document.getElementById("m-monthly-fraud-usd").textContent =
+          "~" + fmtUSD(c.monthlyFraudPKR, i.fx);
+
+        document.getElementById("s-baseline-prevent").textContent = fmtPKR(
+          c.baselinePrevented,
+        );
+        document.getElementById("s-baseline-prevent-usd").textContent =
+          "~" + fmtUSD(c.baselinePrevented, i.fx);
+        document.getElementById("s-rule-prevent").textContent = fmtPKR(
+          c.rulePrevented,
+        );
+        document.getElementById("s-rule-detect-label").textContent =
+          (i.ruleDetect * 100).toFixed(0) + "% detection rate";
+        document.getElementById("s-rule-prevent-usd").textContent =
+          "~" + fmtUSD(c.rulePrevented, i.fx);
+        document.getElementById("s-ml-prevent").textContent = fmtPKR(
+          c.mlPrevented,
+        );
+        document.getElementById("s-ml-detect-label").textContent =
+          (i.mlDetect * 100).toFixed(0) + "% detection rate";
+        document.getElementById("s-ml-prevent-usd").textContent =
+          "~" + fmtUSD(c.mlPrevented, i.fx);
+
+        // Sensitivity table
+        updateSensitivityTable(i);
+
+        // Tab 3: Implementation Cost
+        document.getElementById("cost-fx-rate").textContent = i.fx;
+        document.getElementById("cost-low-pkr").textContent =
+          "PKR " + ((ML_COST_LOW * i.fx) / 1e6).toFixed(2) + "M";
+        document.getElementById("cost-mid-pkr").textContent =
+          "PKR " + ((ML_COST_MID * i.fx) / 1e6).toFixed(2) + "M";
+        document.getElementById("cost-high-pkr").textContent =
+          "PKR " + ((ML_COST_HIGH * i.fx) / 1e6).toFixed(2) + "M";
+
+        const incrementalPKR = c.mlPrevented - c.baselinePrevented;
+        const costPctOfPrevented = (c.mlCostPKR / incrementalPKR) * 100;
+        document.getElementById("m-cost-pct").textContent =
+          costPctOfPrevented.toFixed(2) + "%";
+        document.getElementById("m-cost-pkr").textContent =
+          "PKR " + ((ML_COST_MID * i.fx) / 1e6).toFixed(1) + "M";
+        document.getElementById("m-cost-usd").textContent =
+          "$" + fmtComma(ML_COST_MID) + "/year";
+        document.getElementById("m-incremental").textContent =
+          fmtPKR(incrementalPKR);
+        document.getElementById("m-incremental-usd").textContent =
+          "~" + fmtUSD(incrementalPKR, i.fx);
+        const returnMultiple = Math.round(incrementalPKR / c.mlCostPKR);
+        document.getElementById("m-return-multiple").textContent =
+          returnMultiple + "x";
+
+        // Tab 4: Scenario Comparison
+        updateScenarioComparison(i, c);
+
+        // Tab 5: Break-Even
+        updateBreakEven(i, c);
+
+        // Tab 6: Summary Dashboard
+        updateDashboard(i, c);
+
+        // Charts
+        updateCharts(i, c);
+      }
+
+      function updateSensitivityTable(inputs) {
+        const rates = [0.01, 0.02, 0.03, 0.05];
+        const mlDet = inputs.mlDetect;
+        let html = "";
+        rates.forEach((r) => {
+          const exposure = ANNUAL_VOL * r;
+          const mlPrev = exposure * mlDet;
+          const basePrev = exposure * BASELINE_DETECT;
+          const incremental = mlPrev - basePrev;
+          const isActive = Math.abs(r - inputs.fraudRate) < 0.001;
+          html += `<tr${isActive ? ' class="highlight"' : ""}>
+      <td>${(r * 100).toFixed(0)}%</td>
+      <td>${fmtPKR(exposure)}</td>
+      <td>${fmtUSD(exposure, inputs.fx)}</td>
+      <td class="positive">${fmtPKR(mlPrev)}</td>
+      <td class="positive">${fmtPKR(incremental)}</td>
+    </tr>`;
+        });
+        document.getElementById("sensitivity-body").innerHTML = html;
+      }
+
+      function updateScenarioComparison(i, c) {
+        // Year 1 Cards
+        const grid = document.getElementById("scenario-y1-grid");
+        grid.innerHTML = `
+    <div class="scenario-card baseline">
+      <h4>Baseline (Manual)</h4>
+      <div class="big-num" style="color:#64748b;">PKR 0</div>
+      <div class="sub">Net benefit: Reference point</div>
+      <div class="sub" style="margin-top:4px;">Fraud loss: ${fmtPKR(c.baselineLossRemaining)}</div>
+    </div>
+    <div class="scenario-card rule">
+      <h4>Rule Engine</h4>
+      <div class="big-num" style="color:${c.ruleNetBenefit >= 0 ? "#f59e0b" : "var(--red)"};">${fmtPKR(c.ruleNetBenefit)}</div>
+      <div class="sub">Annual net benefit vs baseline</div>
+      <div class="sub" style="margin-top:4px;">FP Cost: ${fmtPKR(c.ruleFPCostPKR, 3)}</div>
+    </div>
+    <div class="scenario-card ml">
+      <h4>ML-Based Detection</h4>
+      <div class="big-num" style="color:${c.mlNetBenefit >= 0 ? "#10b981" : "var(--red)"};">${fmtPKR(c.mlNetBenefit)}</div>
+      <div class="sub">Annual net benefit vs baseline</div>
+      <div class="sub" style="margin-top:4px;">FP Cost: ${fmtPKR(c.mlFPCostPKR, 3)}</div>
+    </div>`;
+
+        // NPV Table
+        const d = i.discount;
+        let npvBody = "";
+        function row(label, bVal, rVal, mVal, isCurrency = true) {
+          const fmt = isCurrency ? (v) => fmtPKR(v) : (v) => v;
+          return `<tr><td>${label}</td><td class="num">${fmt(bVal)}</td><td class="num">${fmt(rVal)}</td><td class="num">${fmt(mVal)}</td></tr>`;
+        }
+
+        npvBody += row(
+          "Fraud Prevented (Annual)",
+          c.baselinePrevented,
+          c.rulePrevented,
+          c.mlPrevented,
+        );
+        npvBody += row(
+          "Incremental vs Baseline",
+          0,
+          c.rulePrevented - c.baselinePrevented,
+          c.mlPrevented - c.baselinePrevented,
+        );
+        npvBody += row(
+          "Implementation Cost (Annual)",
+          0,
+          c.ruleCostPKR,
+          c.mlCostPKR,
+        );
+        npvBody += row(
+          "False Positive Cost (Annual)",
+          0,
+          c.ruleFPCostPKR,
+          c.mlFPCostPKR,
+        );
+        npvBody += row(
+          "Net Annual Benefit",
+          0,
+          c.ruleNetBenefit,
+          c.mlNetBenefit,
+        );
+        npvBody += `<tr class="total-row"><td><strong>3-Year NPV (at ${(d * 100).toFixed(0)}%)</strong></td><td class="num"><strong>PKR 0</strong></td><td class="num"><strong>${fmtPKR(c.ruleNPV)}</strong></td><td class="num"><strong>${fmtPKR(c.mlNPV)}</strong></td></tr>`;
+        document.getElementById("npv-body").innerHTML = npvBody;
+      }
+
+      function updateBreakEven(i, c) {
+        const beM = c.breakEvenMonthly;
+        if (beM === Infinity || beM <= 0) {
+          document.getElementById("be-volume").textContent = "N/A";
+          document.getElementById("be-sub").textContent =
+            "ML does not break even at this configuration";
+          document.getElementById("be-comparison").innerHTML = "";
+        } else {
+          document.getElementById("be-volume").textContent = fmtPKR(beM);
+          document.getElementById("be-sub").textContent =
+            "ML pays for itself above this monthly volume";
+          const multiple = Math.round(MONTHLY_VOL / beM);
+          document.getElementById("be-multiple").textContent = multiple + "x";
+          document.getElementById("be-comparison").innerHTML =
+            `Current monthly volume: PKR 39.25B — that is <strong>${multiple}x</strong> above break-even`;
+        }
+
+        // Break-even sensitivity
+        const rates = [0.01, 0.02, 0.03, 0.05];
+        let html = "";
+        rates.forEach((r) => {
+          const detectDelta = i.mlDetect - BASELINE_DETECT;
+          const fpPerPKRB = TOTAL_TXN / ANNUAL_VOL;
+          const fpCostPerB = (fpPerPKRB * i.mlFP * i.fpCost * i.fx) / 1e9;
+          const netGainPerB = r * detectDelta - fpCostPerB;
+          const mlCostPKR = (ML_COST_MID * i.fx) / 1e9;
+          const beAnnual = netGainPerB > 0 ? mlCostPKR / netGainPerB : Infinity;
+          const beMonthly = beAnnual / 12;
+          const multiple =
+            beMonthly !== Infinity ? Math.round(MONTHLY_VOL / beMonthly) : 0;
+          const isActive = Math.abs(r - i.fraudRate) < 0.001;
+
+          html += `<tr${isActive ? ' class="highlight"' : ""}>
+      <td>${(r * 100).toFixed(0)}%</td>
+      <td>${beMonthly !== Infinity ? fmtPKR(beMonthly) : "N/A"}</td>
+      <td>${beMonthly !== Infinity ? fmtUSD(beMonthly, i.fx) : "N/A"}</td>
+      <td class="positive">${multiple > 0 ? multiple + "x" : "—"}</td>
+      <td class="${multiple > 1 ? "positive" : "negative"}">${multiple > 1 ? "AI is worth it" : "Below break-even"}</td>
+    </tr>`;
+        });
+        document.getElementById("be-sensitivity-body").innerHTML = html;
+
+        // Waterfall
+        const incrementalPrev = c.mlPrevented - c.baselinePrevented;
+        const maxVal = incrementalPrev;
+        const items = [
+          {
+            label: "Fraud Prevented (ML extra)",
+            value: incrementalPrev,
+            color: "#10b981",
+          },
+          {
+            label: "ML Implementation Cost",
+            value: -c.mlCostPKR,
+            color: "#ef4444",
+          },
+          {
+            label: "False Positive Cost (ML)",
+            value: -c.mlFPCostPKR,
+            color: "#f59e0b",
+          },
+          {
+            label: "Net Benefit",
+            value: c.mlNetBenefit,
+            color: c.mlNetBenefit >= 0 ? "#0ea5e9" : "#ef4444",
+          },
+        ];
+
+        let waterfallHTML = "";
+        items.forEach((item) => {
+          const pct = (Math.abs(item.value) / maxVal) * 80;
+          const left =
+            item.value >= 0
+              ? 10
+              : Math.max(10, 10 + (1 - Math.abs(item.value) / maxVal) * 80);
+          waterfallHTML += `<div class="waterfall-bar">
+      <div class="waterfall-label">${item.label}</div>
+      <div class="waterfall-bar-area">
+        <div class="waterfall-fill" style="background:${item.color};width:${Math.max(pct, 5)}%;left:${item.value >= 0 ? 0 : ""}%;">
+          ${item.value >= 0 ? "+" : ""}${fmtPKR(item.value, 3)}
+        </div>
+      </div>
+    </div>`;
+        });
+        document.getElementById("waterfall-container").innerHTML =
+          waterfallHTML;
+      }
+
+      function updateDashboard(i, c) {
+        document.getElementById("d-fraud-exp").textContent = fmtPKR(
+          c.annualFraudPKR,
+        );
+        document.getElementById("d-fraud-exp-usd").textContent =
+          "~" +
+          fmtUSD(c.annualFraudPKR, i.fx) +
+          " at " +
+          (i.fraudRate * 100).toFixed(1) +
+          "% fraud rate";
+
+        const netSavings = c.mlNetBenefit;
+        document.getElementById("d-ml-savings").textContent =
+          fmtPKR(netSavings);
+        document.getElementById("d-ml-savings-usd").textContent =
+          "~" + fmtUSD(netSavings, i.fx) + " net of costs";
+
+        const beM = c.breakEvenMonthly;
+        document.getElementById("d-be-vol").textContent =
+          beM !== Infinity ? fmtPKR(beM) : "N/A";
+        const multiple = beM !== Infinity ? Math.round(MONTHLY_VOL / beM) : 0;
+        document.getElementById("d-be-multiple").textContent =
+          multiple > 0
+            ? multiple + "x below current volume"
+            : "Does not break even";
+
+        document.getElementById("d-npv").textContent = fmtPKR(c.mlNPV);
+        const roi = Math.round(
+          (c.mlPrevented - c.baselinePrevented) / c.mlCostPKR,
+        );
+        document.getElementById("d-roi").textContent = "ROI: " + roi + "x";
+
+        // Heatmap
+        const mlRates = [0.8, 0.83, 0.85, 0.88, 0.9, 0.92];
+        const fraudRates = [0.01, 0.02, 0.03, 0.05];
+        let heatHTML = "";
+        fraudRates.forEach((fr) => {
+          heatHTML += `<tr><td style="font-weight:600;">${(fr * 100).toFixed(0)}%</td>`;
+          mlRates.forEach((mlr) => {
+            const prev = ANNUAL_VOL * fr * (mlr - BASELINE_DETECT);
+            const mlCost = (ML_COST_MID * i.fx) / 1e9;
+            const fpCost = (TOTAL_TXN * i.mlFP * i.fpCost * i.fx) / 1e9;
+            const nb = prev - mlCost - fpCost;
+            const cls = nb >= 0 ? "positive" : "negative";
+            heatHTML += `<td class="${cls}">${fmtPKR(nb, 1)}</td>`;
+          });
+          heatHTML += "</tr>";
+        });
+        document.getElementById("dash-heatmap-body").innerHTML = heatHTML;
+      }
+
+      // =============================================
+      // CHARTS
+      // =============================================
+      function updateCharts(i, c) {
+        // Chart 1: Fraud Losses by Scenario (Bar)
+        const ctx1 = document.getElementById("chart-fraud-losses");
+        if (chartFraudLosses) chartFraudLosses.destroy();
+        chartFraudLosses = new Chart(ctx1, {
+          type: "bar",
+          data: {
+            labels: ["Baseline (Manual)", "Rule Engine", "ML-Based"],
+            datasets: [
+              {
+                label: "Fraud Prevented",
+                data: [c.baselinePrevented, c.rulePrevented, c.mlPrevented],
+                backgroundColor: ["#94a3b8", "#fbbf24", "#34d399"],
+              },
+              {
+                label: "Fraud Loss Remaining",
+                data: [
+                  c.baselineLossRemaining,
+                  c.ruleLossRemaining,
+                  c.mlLossRemaining,
+                ],
+                backgroundColor: ["#fca5a5", "#fdba74", "#fca5a5"],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom" },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    ctx.dataset.label + ": PKR " + ctx.raw.toFixed(2) + "B",
+                },
+              },
+            },
+            scales: {
+              x: { stacked: true },
+              y: {
+                stacked: true,
+                ticks: { callback: (v) => "PKR " + v + "B" },
+              },
+            },
+          },
+        });
+
+        // Chart 2: Cost Breakdown (Doughnut)
+        const ctx2 = document.getElementById("chart-cost-breakdown");
+        if (chartCostBreakdown) chartCostBreakdown.destroy();
+        chartCostBreakdown = new Chart(ctx2, {
+          type: "doughnut",
+          data: {
+            labels: [
+              "GPU Training",
+              "Inference",
+              "Data Engineering (2 FTEs)",
+              "MLOps",
+              "Overhead",
+            ],
+            datasets: [
+              {
+                data: [631, 6000, 24000, 6000, 4000],
+                backgroundColor: [
+                  "#0ea5e9",
+                  "#06b6d4",
+                  "#0891b2",
+                  "#0d9488",
+                  "#64748b",
+                ],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "right" },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ctx.label + ": $" + ctx.raw.toLocaleString(),
+                },
+              },
+            },
+          },
+        });
+
+        // Chart 3: Cumulative Net Benefit (Line)
+        const ctx3 = document.getElementById("chart-cumulative");
+        if (chartCumulative) chartCumulative.destroy();
+        const months = Array.from({ length: 37 }, (_, k) => k);
+        const mlMonthly = c.mlNetBenefit / 12;
+        const ruleMonthly = c.ruleNetBenefit / 12;
+        const mlSetup = c.mlCostPKR * 0.5; // assume 50% upfront setup
+        const ruleSetup = c.ruleCostPKR * 0.3;
+
+        const mlCumulative = months.map((m) =>
+          m === 0
+            ? -mlSetup
+            : -mlSetup + mlMonthly * m + (c.mlCostPKR / 12) * m,
+        );
+        const ruleCumulative = months.map((m) =>
+          m === 0
+            ? -ruleSetup
+            : -ruleSetup + ruleMonthly * m + (c.ruleCostPKR / 12) * m,
+        );
+        // Simplified: cumulative = monthly net benefit * m (net benefit already deducts cost)
+        const mlCum2 = months.map((m) => (c.mlNetBenefit / 12) * m);
+        const ruleCum2 = months.map((m) => (c.ruleNetBenefit / 12) * m);
+
+        chartCumulative = new Chart(ctx3, {
+          type: "line",
+          data: {
+            labels: months,
+            datasets: [
+              {
+                label: "ML-Based",
+                data: mlCum2,
+                borderColor: "#10b981",
+                backgroundColor: "rgba(16,185,129,0.1)",
+                fill: true,
+                tension: 0.3,
+              },
+              {
+                label: "Rule Engine",
+                data: ruleCum2,
+                borderColor: "#f59e0b",
+                backgroundColor: "rgba(245,158,11,0.1)",
+                fill: true,
+                tension: 0.3,
+              },
+              {
+                label: "Baseline",
+                data: months.map(() => 0),
+                borderColor: "#94a3b8",
+                borderDash: [5, 5],
+                pointRadius: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom" },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    ctx.dataset.label + ": PKR " + ctx.raw.toFixed(2) + "B",
+                },
+              },
+            },
+            scales: {
+              x: { title: { display: true, text: "Month" } },
+              y: {
+                title: {
+                  display: true,
+                  text: "Cumulative Net Benefit (PKR B)",
+                },
+                ticks: { callback: (v) => "PKR " + v.toFixed(1) + "B" },
+              },
+            },
+          },
+        });
+
+        // Chart 4: Break-Even (Line showing net benefit vs volume)
+        const ctx4 = document.getElementById("chart-breakeven");
+        if (chartBreakeven) chartBreakeven.destroy();
+        const volumes = [];
+        for (let v = 0; v <= 50; v += 2) volumes.push(v);
+        const beData = volumes.map((v) => {
+          const annVol = v * 12;
+          const txnScale = annVol / ANNUAL_VOL;
+          const fraudPrev =
+            annVol * i.fraudRate * (i.mlDetect - BASELINE_DETECT);
+          const mlCost = (ML_COST_MID * i.fx) / 1e9;
+          const fpCost =
+            (TOTAL_TXN * txnScale * i.mlFP * i.fpCost * i.fx) / 1e9;
+          return fraudPrev - mlCost - fpCost;
+        });
+
+        chartBreakeven = new Chart(ctx4, {
+          type: "line",
+          data: {
+            labels: volumes.map((v) => v.toFixed(0)),
+            datasets: [
+              {
+                label: "ML Net Benefit vs Baseline",
+                data: beData,
+                borderColor: "#0ea5e9",
+                backgroundColor: "rgba(14,165,233,0.1)",
+                fill: true,
+                tension: 0.3,
+              },
+              {
+                label: "Break-Even Line",
+                data: volumes.map(() => 0),
+                borderColor: "#ef4444",
+                borderDash: [5, 5],
+                pointRadius: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom" },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    ctx.dataset.label +
+                    ": PKR " +
+                    parseFloat(ctx.raw).toFixed(3) +
+                    "B",
+                },
+              },
+              annotation: {},
+            },
+            scales: {
+              x: {
+                title: {
+                  display: true,
+                  text: "Monthly Transaction Volume (PKR Billions)",
+                },
+              },
+              y: {
+                title: { display: true, text: "Annual Net Benefit (PKR B)" },
+                ticks: { callback: (v) => "PKR " + v + "B" },
+              },
+            },
+          },
+        });
+
+        // Dashboard charts
+        const ctx5 = document.getElementById("chart-dash-bar");
+        if (chartDashBar) chartDashBar.destroy();
+        chartDashBar = new Chart(ctx5, {
+          type: "bar",
+          data: {
+            labels: ["Baseline", "Rule Engine", "ML-Based"],
+            datasets: [
+              {
+                label: "Fraud Loss Remaining (PKR B)",
+                data: [
+                  c.baselineLossRemaining,
+                  c.ruleLossRemaining,
+                  c.mlLossRemaining,
+                ],
+                backgroundColor: ["#94a3b8", "#fbbf24", "#34d399"],
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { ticks: { callback: (v) => "PKR " + v + "B" } } },
+          },
+        });
+
+        const ctx6 = document.getElementById("chart-dash-line");
+        if (chartDashLine) chartDashLine.destroy();
+        chartDashLine = new Chart(ctx6, {
+          type: "line",
+          data: {
+            labels: months,
+            datasets: [
+              {
+                label: "ML-Based",
+                data: mlCum2,
+                borderColor: "#10b981",
+                fill: false,
+                tension: 0.3,
+              },
+              {
+                label: "Rule Engine",
+                data: ruleCum2,
+                borderColor: "#f59e0b",
+                fill: false,
+                tension: 0.3,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+            scales: {
+              x: { title: { display: true, text: "Month" } },
+              y: { ticks: { callback: (v) => "PKR " + v.toFixed(1) + "B" } },
+            },
+          },
+        });
+      }
+
+      // =============================================
+      // TAB NAVIGATION
+      // =============================================
+      function switchTab(idx) {
+        document.querySelectorAll(".tab-content").forEach((t, i) => {
+          t.classList.toggle("active", i === idx);
+        });
+        document.querySelectorAll(".nav-item").forEach((n, i) => {
+          n.classList.toggle("active", i === idx);
+        });
+        // Trigger chart resize after tab switch
+        setTimeout(() => window.dispatchEvent(new Event("resize")), 50);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        onInputChange();
+      });
+    </script>
+  </body>
+</html>
