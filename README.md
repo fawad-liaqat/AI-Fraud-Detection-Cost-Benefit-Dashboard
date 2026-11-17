@@ -1,5 +1,8 @@
 # AI Fraud Detection Cost-Benefit Model for Pakistani EMIs
 
+> Archived. Not updated since March 2026.
+
+
 ## What This Is
 
 An interactive financial model that estimates fraud exposure for Pakistani Electronic Money Institutions (EMIs), compares the cost of AI-based fraud detection against fraud losses, and calculates the break-even transaction volume at which the investment becomes cost-positive.
